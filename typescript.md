@@ -60,3 +60,58 @@ type Primitive =
   | undefined;
 ```
 type object = any non primitive.
+
+# maybe
+
+```
+/**
+ * Maybe captures the result of some operation that may fail.
+ * If there is an non null error, attempting to retrieve result will throw.
+ */
+export class Maybe<T> {
+    #result: T | null
+    #error: Error | null
+
+    // constructor(data: Data | null, error: Error | null) {
+    constructor() {
+        this.#result = null
+        this.#error = null
+    }
+
+    /**
+     * throws unless error() returns null.
+     */
+    result(): T {
+        if (this.#error) {
+            throw this.#error
+        }
+
+        if (this.#result === null) {
+            throw new Error("null data")
+        }
+
+        return this.#result
+    }
+
+    /**
+     * if null, result() is safe to call
+     */
+    error() {
+        return this.#error
+    }
+
+    /**
+     * error must be null for result to be read
+     */
+    setResult(data: T) {
+        this.#result = data
+    }
+
+    /**
+     * blocks result from being read
+     */
+    setError(message: string) {
+        this.#error = new Error(message)
+    }
+}
+```
