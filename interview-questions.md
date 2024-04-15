@@ -16,6 +16,6 @@ Walk me through a project you enjoyed start to finish. Explain design decisions 
 
 # code review
 
-https://www.michaelagreiler.com/respectful-constructive-code-review-feedback/
-https://phauer.com/2018/code-review-guidelines/
-https://mtlynch.io/code-review-love/
+- https://www.michaelagreiler.com/respectful-constructive-code-review-feedback/
+- https://phauer.com/2018/code-review-guidelines/
+- https://mtlynch.io/code-review-love/
