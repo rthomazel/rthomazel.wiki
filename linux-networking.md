@@ -50,3 +50,59 @@ dig a.dns.br // get dns server ip
 dig @200.219.148.10 golang.dev.br // use server IP to query a domain in it 
 ```
 calls to dig will return more information each time, keep adjusting the invocation with output
+
+
+## linux networking
+
+if using a GUI, network manager should take care of everything. Any issues can probably be resolved with its config file.
+on console
+- stop NetworkManager.service, to avoid conflicts over interface. it relies on kwallet which relies on x11.
+- use wpa_supplicant to connect
+- use `iw dev $INTERFACE link` to check link status
+- `ip link` `ip link set $INTERFACE up` to manage interfaces
+- check that dhcpcd.service is running on all interfaces, or run `dhcpcd $INTERFACE`
+
+Find your internal ip address
+
+```
+hostname -i
+```
+
+## linux broadcom wifi
+
+kernel module is wl
+check `dmesg | grep wl` to find if it's loaded or not
+also check `lspci -k` look for `Network controller`
+good:
+```
+ Kernel driver in use: wl
+ Kernel modules: bcma, wl
+```
+bad (no drive in use):
+```
+ Kernel modules: bcma, wl
+```
+
+fix 1: unload wl and load it again
+```
+sudo rmmod b43
+sudo rmmod ssb
+sudo rmmod bcma
+sudo rmmod wl
+sudo modprobe wl
+```
+
+fix 2: edit mkinitcpio blacklist to avoid problems causing wl to not load
+see arch wiki broadcom wifi
+
+## linux importing pfx windows key files
+
+```bash
+IN=path/to/pfx
+openssl pkcs12 -in "$IN" -legacy -nocerts -nodes -out out-filename.key
+openssl pkcs12 -in "$IN" -legacy -clcerts -nokeys -out out-filename.cer
+```
+
+files will be in $PWD
+store in `/etc/ssl`
+cert and pem might be the same thing
