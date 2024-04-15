@@ -19,7 +19,7 @@ Fix connection to old routers
 - sudo systemctl start dhcpcd
 - sudo systemctl start NetworkManager
 
-# tricks
+# Tricks
 
 ```bash
 nmcli --ask con up ip foo
