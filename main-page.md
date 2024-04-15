@@ -1,21 +1,3 @@
-// mongo regex example
-db.Event.find({ title: {$regex: new RegExp("tom", "i")} })[0]
-
-// rn network debug
-https://github.com/jhen0409/react-native-debugger/issues/382
-```
-// add to index.js
-global.XMLHttpRequest = global.originalXMLHttpRequest || global.XMLHttpRequest;
-global.FormData = global.originalFormData || global.FormData;
-
-if (window.FETCH_SUPPORT) {
-  window.FETCH_SUPPORT.blob = false;
-} else {
-  global.Blob = global.originalBlob || global.Blob;
-  global.FileReader = global.originalFileReader || global.FileReader;
-}
-```
-
 Renato Bohler's tmux config
 ```
 set-option -g default-shell /bin/zsh
@@ -27,8 +9,7 @@ set -g prefix C-a
 unbind C-b
 set -sg escape-time 1
 set-option -g base-index 1
-setw -g pane-base-index 1
-bind r source-file ~/.tmux.conf \; display "Reloaded!"
+setw -g pane-base-index 1bind r source-file ~/.tmux.conf \; display "Reloaded!"
 bind | split-window -h
 bind - split-window -v
 ```
