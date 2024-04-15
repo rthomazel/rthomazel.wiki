@@ -1,0 +1,44 @@
+
+## K8S
+
+exec command in pod
+```sh
+kubectl exec --stdin --tty $POD -c $CONTAINER -- /bin/sh
+```
+
+psql
+```sh
+PGPASSWORD=$(gcloud auth print-access-token) psql -U thom.ribeiro@eleanorhealth.com -d hub -h /home/vacation/.eleanor_sql_sockets/ele-qa-436057:us-east1:eleanor-postgres
+```
+
+get secrets
+```sh
+kubectl get secrets -o jsonpath='{.data.FOO_DATA}' $CONTAINER
+```
+
+```sh
+kubectl edit secrets
+kubectl get pods
+kubectl describe pod
+kubectl logs --tail=100 $POD $CONTAINER
+```
+
+k8s scheduling/cron scheduling syntax helper comment
+```sh
+# ┌───────────── minute (0 - 59)
+# │ ┌───────────── hour (0 - 23)
+# │ │ ┌───────────── day of the month (1 - 31)
+# │ │ │ ┌───────────── month (1 - 12)
+# │ │ │ │ ┌───────────── day of the week (0 - 6) (Sunday to Saturday;
+# │ │ │ │ │                                   7 is also Sunday on some systems)
+# │ │ │ │ │
+# │ │ │ │ │
+# * * * * *
+```
+
+k8s jobs and crons
+
+```sh
+# job from cron
+kubectl create job --from=cronjob/hub-server-sync-athena-ticklers my-job
+```
