@@ -42,3 +42,7 @@ k8s jobs and crons
 # job from cron
 kubectl create job --from=cronjob/hub-server-sync-athena-ticklers my-job
 ```
+
+## pod details
+
+kubectl get pod hub-server-insurance-cleanup-4wb86-9nw44 --output=yaml
