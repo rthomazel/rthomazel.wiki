@@ -104,3 +104,6 @@ this actually pushes all child commits of 91143c3 to origin because commits are 
 so, if you'd like to push a range, push the head commit with this technique.
 
 when doing complex stuff, find the simples code that works and build from there
+
+_todo_
+- break down by topic into other pages, eventually delete/repurpose page
