@@ -1,2 +1,3 @@
 Welcome to the tcodes0 wiki!
-(test)[Page 1]
+
+[test](https://github.com/tcodes0/tcodes0/wiki/Home/Page1)
