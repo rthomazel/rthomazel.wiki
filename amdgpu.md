@@ -1,5 +1,6 @@
 # Amdgpu
 
+```bash
 low level gpu overclock/underclock
 
 echo "manual" > /sys/class/drm/card0/device/power_dpm_force_performance_level
@@ -38,4 +39,4 @@ OD_RANGE:
 SCLK:     300MHz       2000MHz
 MCLK:     300MHz       2250MHz
 VDDC:     750mV        1150mV
-
+```
