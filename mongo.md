@@ -22,3 +22,5 @@ NOTES:
 ```
 https://stackoverflow.com/questions/25527617/print-document-value-in-mongodb-shell
 
+// mongo regex example
+db.Event.find({ title: {$regex: new RegExp("tom", "i")} })[0]
