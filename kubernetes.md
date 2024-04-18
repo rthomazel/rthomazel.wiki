@@ -46,3 +46,11 @@ kubectl create job --from=cronjob/hub-server-sync-athena-ticklers my-job
 ## pod details
 
 kubectl get pod hub-server-insurance-cleanup-4wb86-9nw44 --output=yaml
+
+## kubeconform
+
+syntax checking and schema
+
+```bash
+kubeconform --strict --schema-location=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master --schema-location=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json <folder with k8s ymls>
+```
