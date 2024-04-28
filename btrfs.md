@@ -23,5 +23,5 @@ useful commands
 grep @ /proc/mounts | bat --language fstab
 sudo mount -o "remount,exec" LABEL=Archlinux /home/vacation/.local/share/Steam
 /usr/bin/btrfs check --check-data-csum /dev/disk/by-label/Archlinux # fsck equivalent
-root btrfs send --compressed-data /toplevel/@root | btrfs receive /media/data/toplevel # send ro snapshot, pass folder to receive
+root btrfs send --compressed-data /toplevel/@root | root btrfs receive /media/data/toplevel # send ro snapshot, pass folder to receive
 ```
