@@ -4,25 +4,26 @@ connect to posgress using psql inside docker
 `sudo docker-compose exec postgres psql -U postgres -d hub`
 
 describe table
-\d table
+`\d table`
 
 connect to db
-\c 
+`\c` 
 
 quit
-\q
+`\q`
 
 list all tables
-\dt
+`\dt`
 
-list all dbs
-\l
+listall dbs
+`\l`
 
 delete row
 `DELETE FROM table_name WHERE condition;`
 
 clone db
-create database new_database_name (Name of new database which we have cloning from another database) WITH TEMPLATE old_database_name
+Name of new database which we have cloning from another database
+`create database <name> WITH TEMPLATE old_database_name`
 
 kill off containers and volumes using docker-compose
 `docker-compose down --rmi all -v`
@@ -34,13 +35,17 @@ dump docker dp to local file
 to restore
 `psql -d hub -f hub.dump.sql`
 
-## docker cp from container to local fs
+## docker generic commands
 
-use `sudo docker cp 5810d91ee2e5:/out.txt $PWD/out.txt`
+#### cp
+
+use `docker cp 5810d91ee2e5:/out.txt $PWD/out.txt`
 where
-postgres is the container for docker-compose, and 5810d91ee2e5 is the container for docker
-`5810d91ee2e5` is from `sudo docker ps`
-`/out.txt` is from `sudo docker-compose exec postgres pwd` which replies with `/` and `out.txt` is the file I want. `exec postgres ls` also works btw!
+`5810d91ee2e5` is container id from `docker ps`
+
+#### shell
+
+`docker exec -it <container id> bash`
 
 ### docker nuke
 ```bash
