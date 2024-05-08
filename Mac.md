@@ -8,3 +8,11 @@ Quit while in full screen to "remember" full screen for that app
 ## mktemp
 
 macos mktemp from 2022 accepts six X as placeholder, like linux mktemp, but the placeholders must be at the end of the string; besides this invocation is the same
+
+## sed
+
+avoid omitting `-e` to `sed` to pass expression as it could cause parse issues if multiple expressions
+
+## sleep
+
+Takes only a number, seconds, as argument, contrary to linux sleep that can take "1s"
