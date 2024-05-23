@@ -17,10 +17,16 @@ omitting the commit hash doesn't work
 ssh-key add may be needed on mac, it will prompt you for password
 code must be merged to main
 
-## coverage unit
+## unit testing with coverage
 
 ```sh
 go get golang.org/x/tools/cmd/cover
-go test -race -coverprofile .coverage ./svc/server/application/application/...
+go test -race -coverprofile=.coverage path/to/package
+go tool cover -html=.coverage
+```
+
+with blackbox testing
+```sh
+go test -race -coverprofile=.coverage -coverpkg=path/to/package path/to/package/test
 go tool cover -html=.coverage
 ```
