@@ -12,6 +12,9 @@ macos mktemp from 2022 accepts six X as placeholder, like linux mktemp, but the 
 ## sed
 
 avoid omitting `-e` to `sed` to pass expression as it could cause parse issues if multiple expressions
+provide -i '' also, to avoid strange errors like 'invalid command code .'
+
+overall it's easier to require gsed to be installed and code for gnu sed
 
 ## sleep
 
