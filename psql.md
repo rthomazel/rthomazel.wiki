@@ -3,9 +3,8 @@
 `psql -U postgres -d db-name-here`
 `\dt` to list definitions
 
-`psql -U hub-server -W -d hub -h /home/vacation/eleanor_sql_sockets/ele-qa-436057:us-east1:eleanor-postgres`
+`psql -U your@company.com -d hub -h path/to/your/socket/directory/not/socket/itself`
 -U user
--W prompt pass
 -d dbname
 -h host/socket
 
