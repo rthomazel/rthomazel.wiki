@@ -46,7 +46,7 @@ echo exit
 ```
 
 # postgres binary column output
-see (link)[https://www.postgresql.org/docs/current/sql-copy.html]
+see [link](https://www.postgresql.org/docs/current/sql-copy.html)
 
 ```bash
 # psql: \o file.out
