@@ -18,3 +18,15 @@ provided you have the priv key of the reciepient used to sign the data!
 select key in prompt by typing a number (usually 1)
 type `trust` to set trust level
 quit
+
+# correct .gnupg permissions
+
+```bash
+# To fix the " gpg: WARNING: unsafe permissions on homedir '/home/path/to/user/.gnupg' " error
+# Make sure that the .gnupg directory and its contents is accessibile by your user.
+chown -R $(whoami) ~/.gnupg/
+
+# Also correct the permissions and access rights on the directory
+chmod 600 ~/.gnupg/*
+chmod 700 ~/.gnupg
+```
