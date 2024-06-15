@@ -30,3 +30,17 @@ chown -R $(whoami) ~/.gnupg/
 chmod 600 ~/.gnupg/*
 chmod 700 ~/.gnupg
 ```
+
+# gpg priv key export
+
+```bash
+# use gpg --list-keys to find key id
+# The ID is the second part of the second column
+gpg --export-secret-keys --armor <key id> > secret.asc
+# move secret asc to other machine
+gpg --import secret.asc
+gpg --edit-key <key id>
+# see help
+trust, 5, y quit
+
+```
