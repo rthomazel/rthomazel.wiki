@@ -1,4 +1,4 @@
-# linux gpg keys handling
+# pacman gpg keys handling
 
 see https://stackoverflow.com/questions/5587513/how-to-export-private-secret-asc-key-to-decrypt-gpg-files
 
@@ -42,5 +42,13 @@ gpg --import secret.asc
 gpg --edit-key <key id>
 # see help
 trust, 5, y quit
+```
 
+# gpg key rotate passphrase
+
+```bash
+gpg --edit-key <key-id>
+passw
+# provide old pw, new pw and confirmation
+quit
 ```
