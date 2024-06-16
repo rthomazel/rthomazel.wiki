@@ -1,6 +1,8 @@
 # script utils
 
-collection of sporadically used scripting utils
+collection of sporadically used scripting utils. Macos imcompatible due to sed being wildly different. Replacing with gsed should fix.
+
+
 
 ```bash
 unicode() {
@@ -21,7 +23,7 @@ unicode() {
   echo -en '\e[1;97m'
   for arg in $args; do
     if [[ "$((${#arg} % 2))" == 0 ]] && [ "${#arg}" != 2 ]; then
-      spaceNumberPair=$(gsed --regexp-extended --expression="$e" <<<"$arg")
+      spaceNumberPair=$(sed --regexp-extended --expression="$e" <<<"$arg")
       for number in $spaceNumberPair; do
         echo -ne \\x"${number}"
       done
@@ -35,13 +37,13 @@ unicode() {
 #- - - - - - - - - - -
 
 sed-rm-html-tags() {
-  gsed -Ee 's/<[^>]+>|<\/[^>]+>//gm' || echo error. Please cat an html file into this function.
+  sed -Ee 's/<[^>]+>|<\/[^>]+>//gm' || echo error. Please cat an html file into this function.
 }
 
 #- - - - - - - - - - -
 
 sed-rm-term-color-escapes() {
-  gsed -Ee 's/\[[0-9][0-9]?m/ /gm' || echo error. Please cat terminal output into this function. TIP: caniuse-cli output
+  sed -Ee 's/\[[0-9][0-9]?m/ /gm' || echo error. Please cat terminal output into this function. TIP: caniuse-cli output
 }
 
 #- - - - - - - - - - -
