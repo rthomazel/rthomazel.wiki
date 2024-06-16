@@ -1,6 +1,6 @@
 # script utils
 
-collection of sporadically used scripting utils. Macos imcompatible due to sed being wildly different. Replacing with gsed should fix.
+collection of sporadically used scripting utils. Macos incompatible due to sed being wildly different. Replacing with gsed should fix.
 
 
 
