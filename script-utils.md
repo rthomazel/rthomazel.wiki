@@ -1,5 +1,3 @@
-# script utils
-
 collection of sporadically used scripting utils. Macos incompatible due to sed being wildly different. Replacing with gsed should fix.
 
 
