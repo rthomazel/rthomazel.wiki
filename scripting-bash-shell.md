@@ -1,6 +1,10 @@
+# links
+
+[google scripting styleguide](https://google.github.io/styleguide/shellguide.html)
+
+# utils
+
 collection of sporadically used scripting utils. Macos incompatible due to sed being wildly different. Replacing with gsed should fix.
-
-
 
 ```bash
 unicode() {
