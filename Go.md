@@ -41,13 +41,15 @@ A wait group can be used to wait on the main routine for all children to shutdow
 to provide a way to cancel a batch of work if any routine returns a non-nil error.
 
 note:
-- nil channels (`var c chan int`) are useless and cause panics if sent to or closed
+- nil channels, `var c chan int`, are useless and cause panics if sent to or closed
 - a `select` will block until a case is unblocked to run, but if the code running blocks for some external reason like 
 a syscall, network request, long loop, infinite loop, the select does nothing to manage that.
 The preferred way to handle is to pass a context, however, if the implementation doesn't support a context, it will need to use a return channel that may be closed by a racer to signal to the caller the routine has exceeded a timeout, and its output should be ignored.
+- a `select` will not block a second time after being unblocked once, wrap the select in a `for` if that's desired.
 - receive from channels has a second form `val, ok := <- c` `ok` can be used to check if the channel is closed or not.
 - channels can be ranged over to fill the buffer in concise syntax.
 - omitting the size argument to `make(chan)` makes an unbuffered channel that requires synchronization, buffered channels store messages and do not block except when full.
 - the preferred way to use `waitGroup.Done()` is with `defer`.
-- use `sync.RWMutex` for concurrent read/write cases.
-- use `time.NewTicker` to execute a task periodically, receive from `ticker.C` in a `select`
+- use `sync.RWMutex` for concurrent read/write cases. In general, avoid shared state across routines and use channels if necessary.
+- use `time.NewTicker` to execute a task periodically, receive from `ticker.C` in a `select`. `defer ticker.Close()`
+- use `time.After` to obtain a channel that sends once after the duration
