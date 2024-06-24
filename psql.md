@@ -23,3 +23,14 @@ copy (select yourcol from table where value = 'tacos') to stdout (format binary)
 \q
 cat file.out
 ```
+
+## update binary column
+
+```bash
+# psql ...
+\lo_import '/cygdrive/c/Users/Chloe/Downloads/Contract.pdf' # relative path also works
+# lo_import 921628
+update contracts set contract = lo_get(921628) where id = 77;
+```
+
+as superuser function `pg_read_binary_file` could be used
