@@ -1,5 +1,7 @@
 # postgres
 
+see also [psql](https://github.com/tcodes0/tcodes0/wiki/postgresql)
+
 ## seq error fix
 
 ```sql
@@ -43,16 +45,4 @@ echo sudo -i
 echo rm -fr /var/lib/postgres/olddata
 echo rm -fr /var/lib/postgres/tmp
 echo exit
-```
-
-# postgres binary column output
-see [link](https://www.postgresql.org/docs/current/sql-copy.html)
-
-```bash
-# psql: \o file.out
-# 'to file 'out.txt'' requires special pg permissions and may fail, 'to stdout' is more lax
-copy (select yourcol from table where value = 'tacos') to stdout (format binary);
-\o
-\q
-cat file.out
 ```
