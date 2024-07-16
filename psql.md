@@ -37,7 +37,7 @@ as superuser function `pg_read_binary_file` could be used
 
 ## select inside loop
 
-```postgresql
+```sql
 do $$
 declare
 	-- notice the semicolons;
