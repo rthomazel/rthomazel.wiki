@@ -34,3 +34,22 @@ update contracts set contract = lo_get(921628) where id = 77;
 ```
 
 as superuser function `pg_read_binary_file` could be used
+
+## select inside loop
+
+```postgresql
+do $$
+declare
+	-- notice the semicolons;
+	ids text[] := array['aa05ad2b-d807-4dc8-8af9-b0c77668ea81', '9aa4c846-88a4-4e77-96d7-ea718118436c'];
+	the_id text;
+	out_count int;
+	
+	begin foreach the_id in array ids loop
+		-- select into necessary
+		select count(m.id) into out_count from members m where payer_config_id = the_id::uuid;
+		-- query has no output, use raise notice
+		RAISE NOTICE 'id: %, count: %', the_id, out_count; 
+	end loop;
+end $$;
+```
