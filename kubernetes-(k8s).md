@@ -4,6 +4,7 @@
 exec command in pod
 ```sh
 kubectl exec --stdin --tty $POD -c $CONTAINER -- /bin/sh
+kubectl run --rm -i --tty redisbox --image=[gcr.io/google_containers/redis:v1](http://gcr.io/google_containers/redis:v1) -- sh
 ```
 
 psql
