@@ -51,7 +51,8 @@ The preferred way to handle is to pass a context, however, if the implementation
 - channels can be ranged over to fill the buffer in concise syntax.
 - omitting the size argument to `make(chan)` makes an unbuffered channel that requires synchronization, buffered channels store messages and do not block except when full.
 - the preferred way to use `waitGroup.Done()` is with `defer`.
-- use `sync.RWMutex` for concurrent read/write cases. In general, avoid shared state across routines and use channels if necessary.
+- use `sync.RWMutex` for concurrent read/write cases. 
+- in general, avoid state on entities shared across routines; use `sync/atomic` if necessary.
 - use `time.NewTicker` to execute a task periodically, receive from `ticker.C` in a `select`. `defer ticker.Close()`.
 - use `time.After` to obtain a channel that sends once after the duration.
 - a trick to send or receive using an unbuffered channel without blocking is to do it on a select with an open default case.
