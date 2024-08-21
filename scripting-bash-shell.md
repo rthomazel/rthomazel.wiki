@@ -60,7 +60,6 @@ rawgithub() {
   args=${args/\/raw\//\/}
   curl --silent "$args"
 }
-```
 
 # - - - - - - - - - - -
 # output example: "23". Lines are terminal Y axis
@@ -69,3 +68,4 @@ currentTerminalLine() {
   IFS='[;' read -p $'\e[6n' -d R -rs _ currentLine _ _
   printf "%s" "$currentLine"
 }
+```
