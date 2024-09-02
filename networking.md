@@ -3,6 +3,8 @@
 make sure both machines are on the same network, wifi or cable
 ```bash
 ip neighbor
+# mac:
+arp -a
 ```
 
 To SSH into a neighbor, make sure your username is added to that machine a a allowedUser to ssh, then do
@@ -65,7 +67,7 @@ on console
 Find your internal ip address
 
 ```
-hostname -i
+ip -4 addr show | grep inet
 ```
 
 ## linux broadcom wifi
