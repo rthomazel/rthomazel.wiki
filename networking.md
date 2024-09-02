@@ -97,3 +97,17 @@ sudo modprobe wl
 fix 2: edit mkinitcpio blacklist to avoid problems causing wl to not load
 see arch wiki broadcom wifi
 
+## file sharing
+
+Best is to use samba (smb) setup server and clients and use a file manager.
+
+### netcat
+
+```bash
+# Sender (listening on port 12345)
+cat file_to_send | nc -l 12345
+
+# Receiver
+nc <sender-ip> 12345 > received_file
+```
+
