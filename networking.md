@@ -7,6 +7,11 @@ ip neighbor
 arp -a
 ```
 
+## see your own local ip address
+```bash
+ip addr show | grep 192
+```
+
 To SSH into a neighbor, make sure your username is added to that machine a a allowedUser to ssh, then do
 assuming your user is the same
 ```bash
