@@ -94,15 +94,76 @@ func buttonWithLongestTime(events [][]int) (longestPushIdx int) {
 
 ## comments
 
-Great example of a simple problem that requires a clean build: 
-- it's easy to swap ints since everything's an int. 
-- You need to track two values, longest index and longest time, but this is implicit. 
-- It's easier to simply track the event itself, but also implicit. 
-- Handling the first element is a special case that requires attention.
-- The sort order makes the comparison of elements happen in reverse, which is unorthodox.
+Great example of a simple problem that requires a clean model.
 
 Modelling *anything* as a crude []int tuple is _bad_ and this problem will punish you for it.
 Description is OK, but event[1] is the time the button was released, not pressed.
 
+- it's easy make mistakes since everything's an int. 
+- It's necessary to track the longest time difference seen, and this value is easily confused with the event time.
+- Not obvious: need to track two values, longest press button index and longest time difference.
+- Tracking an event is a mistake, but you're tempted to do it because it fits the input model.
+- Handling the first element is a special case that requires attention.
+- The sort order makes the comparison of elements happen in reverse, which is unorthodox.
+
+Key insights to solve
+
+- Use types to fix int everywhere
+- Track the longest time difference and track the button index. Careful to not assign event time to the tracking var.
+- Because of the sort order, the tracking vars are initialized to the first element's values. This handles the case where input has length = 1 and sets up success by not skipping the first element.
+
 ## polished code that passes
+
+```go
+type (
+	KeyupEventIndex int
+	KeyupEventTime  int
+)
+
+type KeyupEvent = struct {
+	Index KeyupEventIndex
+	Time  KeyupEventTime
+}
+
+func keyupEventfromSlice(in []int) KeyupEvent {
+	return KeyupEvent{
+		Index: KeyupEventIndex(in[0]),
+		Time:  KeyupEventTime(in[1]),
+	}
+}
+
+func buttonWithLongestTime(events [][]int) int {
+	longestPushIndex := KeyupEventIndex(-1)
+	longestPushTime := KeyupEventTime(-1)
+
+	// Each events[i] = [indexi, timei] indicates that the button at index indexi was pressed at time timei.
+	// sorted by time asc
+	for idx, rawEvent := range events {
+		ev := keyupEventfromSlice(rawEvent)
+
+		if idx == 0 {
+			longestPushIndex = ev.Index
+			longestPushTime = ev.Time
+
+			continue
+		}
+
+		prevEv := keyupEventfromSlice(events[idx-1])
+		// ev time will be higher than prevEv because we're sorted asc
+		elapsedTime := ev.Time - prevEv.Time
+
+		if elapsedTime > longestPushTime {
+			longestPushIndex = ev.Index
+			longestPushTime = elapsedTime
+			// If multiple buttons have the same longest time, return the button with the smallest index.
+		} else if elapsedTime == longestPushTime && ev.Index < longestPushIndex {
+			longestPushIndex = ev.Index
+			longestPushTime = elapsedTime
+		}
+	}
+
+	// Return the index of the button that took the longest time to push
+	return int(longestPushIndex)
+}
+```
 
