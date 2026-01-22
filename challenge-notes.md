@@ -18,3 +18,11 @@ unicode.ToUpper(r) // R
 type Ride struct { // Ride is a struct, as expected
 type Ride = struct { // Ride is an alias for unnamed struct, cannot be receiver of methods
 ```
+
+## slices
+
+```go
+make([]int, 5) // [0,0,0,0,0] useful to reassign each index in loop
+make([]int, 5, 5) // same as above
+make([]int, 0, 5) // [] useful to append
+```
