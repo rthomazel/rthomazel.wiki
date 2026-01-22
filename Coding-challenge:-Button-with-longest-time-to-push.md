@@ -1,6 +1,4 @@
-# [Button with longest time to push](https://leetcode.com/problems/button-with-longest-push-time/)
-
-## Description
+## [Description](https://leetcode.com/problems/button-with-longest-push-time/)
 
 You are given a 2D array events which represents a sequence of events where a child pushes a series of buttons on a keyboard.
 
