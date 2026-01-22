@@ -102,6 +102,7 @@ Great example of a simple problem that requires a clean build:
 - The sort order makes the comparison of elements happen in reverse, which is unorthodox.
 
 Modelling *anything* as a crude []int tuple is _bad_ and this problem will punish you for it.
+Description is OK, but event[1] is the time the button was released, not pressed.
 
 ## polished code that passes
 
