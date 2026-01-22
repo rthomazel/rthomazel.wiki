@@ -100,7 +100,7 @@ Modelling *anything* as a crude []int tuple is _bad_ and this problem will punis
 Description is OK, but event[1] is the time the button was released, not pressed.
 
 - it's easy make mistakes since everything's an int. 
-- It's necessary to track the longest time difference seen, and this value is easily confused with the event time.
+- It's necessary to track the longest time difference seen, and this value is easily confused with the event time, specially because for the first element they are the same.
 - Not obvious: need to track two values, longest press button index and longest time difference.
 - Tracking an event is a mistake, but you're tempted to do it because it fits the input model.
 - Handling the first element is a special case that requires attention.
