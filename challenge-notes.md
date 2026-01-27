@@ -25,4 +25,8 @@ type Ride = struct { // Ride is an alias for unnamed struct, cannot be receiver 
 make([]int, 5) // [0,0,0,0,0] useful to reassign each index in loop
 make([]int, 5, 5) // same as above
 make([]int, 0, 5) // [] useful to append
+mycp := make([]int, len(orig)) // works as expected
+copy(mycp, orig)
+mycp := make([]int, 0, len(orig)) // mycp has length 0
+copy(mycp, orig)
 ```
