@@ -30,3 +30,14 @@ copy(mycp, orig)
 mycp := make([]int, 0, len(orig)) // mycp has length 0
 copy(mycp, orig)
 ```
+
+## logs
+
+```go
+fmt.Printf("hello world\n") // best all around log
+fmt.Printf("too hot %t\n", temp > 28) // %t - bool
+fmt.Printf("age %d\n", 18)
+fmt.Printf("hello %s\n", "world")
+fmt.Printf("hello list: %v\n", []int{1,2}) // [1,2 ] readable, generic
+fmt.Printf("hello list: %#v\n", []int{1,2}) // []int{1,2} includes the type
+```
