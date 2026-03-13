@@ -1,4 +1,89 @@
-Sql and psql with docker
+```bash
+# cp from container
+# 5810d91ee2e5 is container id from docker ps 
+docker cp 5810d91ee2e5:/out.txt $PWD/out.txt
+
+# open shell
+# -it keep stdin open, allocate a tty
+docker exec -it <container id or name> bash
+
+# List running containers with ports and names
+docker ps
+
+# Check a container's environment variables
+docker exec <container> env
+
+# Generic exec one shot command
+# Verify Ollama (on host) is reachable from container
+docker exec <container> curl http://10.0.2.2:11434/api/tags
+
+# Remove a container by name (no need for ID)
+docker rm -f <name>
+
+# Follow container logs
+docker logs -f <container>
+
+# Check if a service loaded your systemd drop-in
+systemctl --user show docker | grep Environment
+```
+
+## networking
+
+```bash
+# Check what ports a container is listening on internally
+docker exec <container> cat /proc/net/tcp
+# hex decode: 0x1F90 = 8080, 0x2C97 = 11414, etc.
+
+# Check a container's network info (which network, IP, gateway)
+docker inspect <container> --format '{{json .NetworkSettings.Networks}}'
+
+# Check routing table inside container (no ip/ss needed)
+docker exec <container> cat /proc/net/route
+# gateway is little-endian hex: 010011AC → AC.11.00.01 → 172.17.0.1
+
+# Check /etc/hosts inside container
+docker exec <container> cat /etc/hosts
+
+# Check what Ollama is listening on in the host
+ss -tlnp | grep 11434
+
+# If it shows 127.0.0.1:11434, restart with:
+# this makes ollama listen on all network interfaces not just localhost
+OLLAMA_HOST=0.0.0.0 ollama serve
+
+# Or permanently via systemd:
+sudo systemctl edit ollama
+# Add: Environment="OLLAMA_HOST=0.0.0.0"
+
+# See what network a container is on
+docker inspect <container> --format '{{json .NetworkSettings.Networks}}'
+
+# Connect an existing container to another container's network
+docker network connect <network-name> <container-to-add>
+
+# Containers on the same network can reach each other by container name
+# e.g. http://jail-mcp-http:8001
+```
+
+#### rootless
+
+Rootless Docker runs as your user, not root. 
+It uses slirp4netns for networking instead of a kernel bridge, which changes how containers reach the host.
+The key flag was --disable-host-loopback — this prevents containers from reaching 127.0.0.1 on the host via the slirp gateway (10.0.2.2). 
+It's on by default.
+Set environment `DOCKERD_ROOTLESS_ROOTLESSKIT_DISABLE_HOST_LOOPBACK=false` to override.
+
+```bash
+# Find the rootlesskit process to see its flags
+ps aux | grep rootlesskit
+# shen using systemctl --user status docker, child processes and their flag show in grey
+
+```
+
+Rootfull docker uses network adapter `docker0` check using `ip` if it's UP or DOWN.
+
+
+### Sql and psql with docker
 
 connect to posgress using psql inside docker
 `sudo docker-compose exec postgres psql -U postgres -d hub`
@@ -34,18 +119,6 @@ dump docker dp to local file
 `sudo docker-compose exec postgres pg_dump -h localhost -U "postgres" "hub" --format plain > "hub.dump.sql"`
 to restore
 `psql -d hub -f hub.dump.sql`
-
-## docker generic commands
-
-#### cp
-
-use `docker cp 5810d91ee2e5:/out.txt $PWD/out.txt`
-where
-`5810d91ee2e5` is container id from `docker ps`
-
-#### shell
-
-`docker exec -it <container id> bash`
 
 ### docker nuke
 ```bash
