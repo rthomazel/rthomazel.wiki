@@ -25,6 +25,13 @@ docker logs -f <container>
 
 # Check if a service loaded your systemd drop-in
 systemctl --user show docker | grep Environment
+
+# some containers want to clone from git using ssh, need to install ssh to begin with
+# but there might be errors regardless, use to force https git
+RUN git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+# additionaly certificates might be missing in the image, this prevents an authed handshake with github
+# install to fix, package name under debian
+ca-certificates
 ```
 
 ## networking
@@ -81,6 +88,14 @@ ps aux | grep rootlesskit
 ```
 
 Rootfull docker uses network adapter `docker0` check using `ip` if it's UP or DOWN.
+
+Bind mounting a volume into the container showed the directory as `root:root` inside, even though the host directory was owned by the correct user. `chown` had no effect at runtime.
+Rootless Docker remaps UIDs via `/etc/subuid`. Host UID 1000 maps to UID 101000 inside the user namespace, so Docker can't match ownership correctly.
+Used `chmod 777` on the mount point via the entrypoint script so the container user can write regardless of ownership. Files created inside appear as UID 101000 on the host — use ACLs to access them from the host if needed:
+```bash
+sudo setfacl -R -m u:vacation:rwx .openclaw/
+```
+ACLs extend linux's file access policy without touching ownership and modes.
 
 
 ### Sql and psql with docker
