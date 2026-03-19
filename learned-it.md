@@ -83,3 +83,22 @@ sudo setfacl -R -m u:vacation:rwx .openclaw/
 **Setup:** Uses a pre-existing external Docker network called `ai-local`. In rootless Docker, `localhost` on the host is `10.0.2.2` from inside the container.
 
 **Pending:** openclaw's gateway binds to `127.0.0.1:18789` — needs port exposure and possible reconfiguration to work across the network.
+
+
+## 8. Gateway binding to loopback
+
+**Problem:** OpenClaw gateway was only accessible inside the container (`ws://127.0.0.1:18789`), not from the host.
+
+**Solution:** Changed `"bind": "loopback"` to `"bind": "all"` in `~/.openclaw/openclaw.json`. Also added `allowedOrigins` entries and exposed port 18789 in `docker-compose.yml`.
+
+---
+
+## 9. Verifying WebSocket connectivity from the host
+
+Used `wscat` to confirm the gateway was reachable:
+
+```bash
+npx wscat -c "ws://localhost:18789?token=<your-token>"
+```
+
+A successful connect + challenge response confirms the gateway is up and accessible.
