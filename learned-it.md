@@ -1,3 +1,18 @@
+# git worktree/ jujutsu workspaces
+```
+while setting up the git worktree i ran into the following issues:
+files like .env that are not versioned by git were not copied over
+also jj seems to have a different approach to worktree's; they don't seem to be fully compatible. 
+I ended up with different changes in git and jj. 
+my code editor could only see git changes, this created a conflict on the visualizing the diffs. 
+i tried creating a symbolic link to the main repositories git folder, that might have been the cause of the diff conflict. 
+i settled for using git worktree directly and not jj as they seem to conflict in my code editor doesn't really view jj diffs.
+
+potential next steps.
+
+look into a way to visualize diff that is compatible with jj. 
+```
+
 # OpenClaw Docker Setup — Challenges & Solutions
 
 ## 1. Missing `nostr-tools` dependency
