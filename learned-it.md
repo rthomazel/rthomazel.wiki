@@ -1,7 +1,8 @@
 # git worktree/ jujutsu workspaces
 ```
 while setting up the git worktree i ran into the following issues:
-files like .env that are not versioned by git were not copied over
+files like .env that are not versioned by git were not copied over.
+mocks also not versioned and not copied over.
 also jj seems to have a different approach to worktree's; they don't seem to be fully compatible. 
 I ended up with different changes in git and jj. 
 my code editor could only see git changes, this created a conflict on the visualizing the diffs. 
