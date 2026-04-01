@@ -9,7 +9,7 @@ localbuild/testimage:69f853dcb85f07e1ba72c13f39d3f50c588083ad:57 (offset: 6156 b
 <p>The original Dockerfile used <code>ARG</code> to receive a GitHub token for authenticating with the GitHub npm registry (<code>npm.pkg.github.com</code>) during <code>yarn install</code>:</p>
 <pre><code class="language-dockerfile">ARG _GITHUB_ACCESS_TOKEN
 
-RUN echo "@eleanorhealth:registry = https://npm.pkg.github.com" &gt; .npmrc &amp;&amp; \
+RUN echo "@yourcompany:registry = https://npm.pkg.github.com" &gt; .npmrc &amp;&amp; \
     echo "_authToken = $_GITHUB_ACCESS_TOKEN" &gt;&gt; .npmrc &amp;&amp; \
     yarn install &amp;&amp; \
     rm .npmrc
@@ -20,7 +20,7 @@ RUN echo "@eleanorhealth:registry = https://npm.pkg.github.com" &gt; .npmrc &amp
 <p>BuildKit's secret mount feature allows a value to be made available to a <code>RUN</code> step as a temporary <code>tmpfs</code> file at <code>/run/secrets/&lt;id&gt;</code>. It is <strong>never written to any image layer or manifest</strong>. Once the <code>RUN</code> step completes, the mount is gone.</p>
 <h3>Dockerfile</h3>
 <pre><code class="language-dockerfile">RUN --mount=type=secret,id=github_token \
-    echo "@eleanorhealth:registry=https://npm.pkg.github.com" &gt; .npmrc &amp;&amp; \
+    echo "@yourcompany:registry=https://npm.pkg.github.com" &gt; .npmrc &amp;&amp; \
     echo "//npm.pkg.github.com/:_authToken=$(cat /run/secrets/github_token)" &gt;&gt; .npmrc &amp;&amp; \
     yarn install &amp;&amp; \
     rm .npmrc
