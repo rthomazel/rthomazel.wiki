@@ -1,6 +1,6 @@
 # librechat rootless docker MCP setup challenges
 
-## Challenge: `pgsql-mcp-server` is stdio-only
+## `pgsql-mcp-server` is stdio-only
  
 **Problem:** `pgsql-mcp-server` has no built-in HTTP or SSE transport — it only speaks MCP over stdio. LibreChat needs a URL to connect to.
  
@@ -14,7 +14,7 @@ LibreChat connects to `http://mcppostgreslocal:8080/servers/<name>/sse`.
 
 mcpo vs mcp-proxy: The original jail-mcp config used command: docker compose run — a stdio server, not HTTP at all. LibreChat was spawning it directly as a subprocess, so no HTTP protocol mismatch existed. The HTTP wrapper question only came up when we moved to a persistent sidecar.
 
-## Challenge: Container network isolation (`ai-local` vs default bridge)
+## Container network isolation (`ai-local` vs default bridge)
  
 **Problem:** Added `networks: - ai-local` to `mcppostgreslocal` to try to fix host connectivity. This silently isolated it from the `api` container, which is on the default bridge with no explicit network declaration. LibreChat (`api`) couldn't resolve `mcppostgreslocal` by hostname at all — zero requests hit the container, and the error manifested as repeated SSE disconnects.
  
@@ -22,7 +22,7 @@ mcpo vs mcp-proxy: The original jail-mcp config used command: docker compose run
  
 **Fix:** Reverted `mcppostgreslocal` to no explicit `networks:` declaration, putting it back on the default bridge alongside `api`. All sidecar services that need to communicate with `api` must be on the same network.
 
-## Challenge: Rootless Docker — `host.docker.internal` resolves but traffic is blocked
+## Rootless Docker — `host.docker.internal` resolves but traffic is blocked
  
 **Problem:** In rootless Docker, container networking is handled by `slirp4netns` (a userspace network stack), not the kernel bridge. This has two consequences:
  
