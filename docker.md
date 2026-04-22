@@ -39,6 +39,7 @@ ca-certificates
 Loopback is a virtual network interface (lo) that points back to the same machine — 127.0.0.1. 
 Traffic sent to it never leaves the host/container. 
 It's used for processes to communicate with each other on the same machine without exposing anything to the network.
+localhost always resolves to the loopback interface (127.0.0.1 for IPv4, ::1 for IPv6 depending on the system). Either way, loopback — unreachable from outside the pod.
 
 ```bash
 # Check what ports a container is listening on internally
