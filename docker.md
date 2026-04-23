@@ -32,6 +32,9 @@ RUN git config --global url."https://github.com/".insteadOf "ssh://git@github.co
 # additionaly certificates might be missing in the image, this prevents an authed handshake with github
 # install to fix, package name under debian
 ca-certificates
+
+# on alpine, no curl
+wget -qO- http://...
 ```
 
 ## networking
