@@ -2,6 +2,19 @@
 
 see also [psql](https://github.com/tcodes0/tcodes0/wiki/postgresql)
 
+**PostgreSQL UTC Timezone Quirk**
+
+`TIMESTAMP WITHOUT TIME ZONE` columns (the default in Postgres) carry no timezone info. Applying `AT TIME ZONE 'America/New_York'` to one of these tells Postgres to *interpret* the value as already being in that timezone, and the result is a `TIMESTAMP WITH TIME ZONE` — which Postgres displays in UTC.
+
+To properly convert a UTC-stored timestamp to a target timezone, use two `AT TIME ZONE` steps:
+
+```sql
+(time_start AT TIME ZONE 'UTC') AT TIME ZONE 'America/New_York'
+```
+
+1. First `AT TIME ZONE 'UTC'` — labels the value as UTC, producing a `TIMESTAMP WITH TIME ZONE`.
+2. Second `AT TIME ZONE 'America/New_York'` — converts it to the target timezone, returning a `TIMESTAMP WITHOUT TIME ZONE` in local time.
+
 ## seq error fix
 
 ```sql
