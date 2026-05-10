@@ -319,3 +319,5 @@ In posts talking about how someone made something fast, I see the same idea repe
 ## cool thoughts / articles / ideas
 
 https://stopa.io
+
+when doing complex stuff, find the simplest code that works and build from there
