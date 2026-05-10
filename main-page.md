@@ -1,6 +1,3 @@
-cool thoughts articles tweets ideas
-https://stopa.io
-
 github gif how to
 ![](name-of-giphy.gif)
 
