@@ -69,3 +69,12 @@ currentTerminalLine() {
   printf "%s" "$currentLine"
 }
 ```
+
+---
+
+## yq
+
+```bash
+# convert file to json
+yq -o=json your-file.yml
+```
