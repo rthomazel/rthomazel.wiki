@@ -34,3 +34,23 @@ tar -xvf out.tar
 - execute — lets you traverse it, meaning use it as a path component. You can cd into it, and paths through it resolve. Without x you can't access anything inside, even if you know the exact filename.
 
 That's why o+x without o+r is a valid privacy-preserving pattern: others can traverse /home/vacation to reach a specific known path inside, but can't ls it to discover what's there. That's exactly the minimal permission systemd needed.
+
+---
+
+# Linux Users
+
+## groups
+
+add a user to a groups
+- usermod -a -G adm vacation
+
+---
+
+# sudoers
+
+```bash
+sudo -i
+cd /etc
+echo "Defaults timestamp_timeout=45" > sudoers.d/timestamp
+echo "Defaults editor=/usr/bin/nano" > sudoers.d/editor
+```
