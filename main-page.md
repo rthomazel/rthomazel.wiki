@@ -1,6 +1,3 @@
-github gif how to
-![](name-of-giphy.gif)
-
 kill branches that have no remotes
 ```bash
 git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r git branch -D

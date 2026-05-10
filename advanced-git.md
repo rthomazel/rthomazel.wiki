@@ -17,3 +17,9 @@ git push -q origin HEAD~1:<remote branch name>
 ```bash
 git fetch origin pull/151/head:pr-151
 ```
+
+## github gif in markdown
+
+```md
+![](name-of-giphy.gif)
+```
