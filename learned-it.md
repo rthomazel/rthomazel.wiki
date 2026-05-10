@@ -1,11 +1,3 @@
-# RWX permissions for directories
-
-- read — lets you list the directory contents (ls). You can see the names of files inside.
-- write — lets you create, delete, or rename files inside the directory. Notably, write on the directory (not the file) is what controls deletion — you can delete a file you don't own if you have write on its parent directory.
-- execute — lets you traverse it, meaning use it as a path component. You can cd into it, and paths through it resolve. Without x you can't access anything inside, even if you know the exact filename.
-
-That's why o+x without o+r is a valid privacy-preserving pattern: others can traverse /home/vacation to reach a specific known path inside, but can't ls it to discover what's there. That's exactly the minimal permission systemd needed.
-
 <html><head></head><body><h1>Docker Secret Fix: Removing <code>_GITHUB_ACCESS_TOKEN</code> from Image History</h1>
 <h2>The Problem</h2>
 <p>Trivy flagged a <strong>CRITICAL</strong> secret leak in the Docker image:</p>
