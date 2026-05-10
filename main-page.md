@@ -1,7 +1,3 @@
-// calculate ssh key fingerprint
-- cat public key, remove leading strings, copy base64payload
-- echo -n $base64payload | base64 -D | md5
-
 // replaceAtIndex helper
 export const replaceAtIndex = <Item = any>(array: Item[], index: number, item: Item): Item[] => {
   return [...array.slice(0, index), item, ...array.slice(index + 1)];

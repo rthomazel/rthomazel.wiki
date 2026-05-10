@@ -15,3 +15,7 @@ interact
 ```bash
 ssh-keygen -f ~/.ssh/id_rsa -p
 ```
+
+## calculate ssh key fingerprint
+- cat public key, remove leading strings, copy base64payload
+- echo -n $base64payload | base64 -D | md5
