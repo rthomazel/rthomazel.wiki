@@ -1,8 +1,3 @@
-how to grep git commit msg
-```
-<your fav git log alias> --grep="foo"
-```
-
 git push a few commits to origin
 ```
 git push origin 91143c3:fix-52-2

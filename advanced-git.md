@@ -35,3 +35,9 @@ git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r 
 ```bash
 git grep <regexp> $(git rev-list --all)
 ```
+
+## grep git commit messages
+
+```bash
+git log --grep="foo"
+```
