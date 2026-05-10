@@ -122,3 +122,17 @@ export class Maybe<T> {
 
 https://github.com/facebook/relay/blob/master/packages/relay-test-utils/__tests__/RelayMockEnvironmentWithComponents-test.js
 https://github.com/entria/entria-fullstack/pull/109/files
+
+## replaceAtIndex helper
+
+```ts
+export const replaceAtIndex = <Item = any>(array: Item[], index: number, item: Item): Item[] => {
+  return [...array.slice(0, index), item, ...array.slice(index + 1)];
+};
+
+export const ONE_SECOND_IN_MILLISECONDS = 1000;
+export const ONE_MINUTE_IN_MILLISECONDS = 60 * ONE_SECOND_IN_MILLISECONDS;
+export const ONE_HOUR_IN_MILLISECONDS = 60 * ONE_MINUTE_IN_MILLISECONDS;
+export const ONE_DAY_IN_MILLISECONDS = 24 * ONE_HOUR_IN_MILLISECONDS;
+export const SEVEN_DAYS_IN_MILLISECONDS = 7 * ONE_DAY_IN_MILLISECONDS;
+```
