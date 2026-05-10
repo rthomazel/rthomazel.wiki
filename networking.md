@@ -116,3 +116,8 @@ cat file_to_send | nc -l 12345
 nc <sender-ip> 12345 > received_file
 ```
 
+---
+
+## rsync
+
+https://lzone.de/cheat-sheet/rsync

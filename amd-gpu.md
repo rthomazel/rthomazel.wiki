@@ -1,4 +1,6 @@
-# Amdgpu
+# AMD GPU
+
+## AMDGPU
 
 ```bash
 low level gpu overclock/underclock
@@ -39,4 +41,13 @@ OD_RANGE:
 SCLK:     300MHz       2000MHz
 MCLK:     300MHz       2250MHz
 VDDC:     750mV        1150mV
+```
+---
+
+## ROCm
+
+```
+# see detailed memory information
+# radeontop uses a different method and can't accurately read all workloads
+rocm-smi --showmeminfo vram
 ```
