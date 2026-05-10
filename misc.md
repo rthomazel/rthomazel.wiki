@@ -7,3 +7,17 @@ In posts talking about how someone made something fast, I see the same idea repe
 https://stopa.io
 
 when doing complex stuff, find the simplest code that works and build from there
+
+---
+
+# Cookie cliker
+
+```js
+// node
+prestigeLvls = Math.cbrt((allTimeCookies + popingWrinklers + sellingBuildings + difference) * 10 ** 18 /* 18 for quintilion cookies*/)/10000
+```
+
+```js
+// load cookie monster into cookie clicker
+Game.LoadMod('https://cookiemonsterteam.github.io/CookieMonster/dist/CookieMonster.js');
+```
