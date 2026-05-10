@@ -1,7 +1,3 @@
-# localhost, loopback
-
-localhost always resolves to the loopback interface (127.0.0.1 for IPv4, ::1 for IPv6 depending on the system). Either way, loopback — unreachable from outside the pod.
-
 # Cloud SQL IAM Authentication via cloud-sql-proxy
 
 ## Problem
