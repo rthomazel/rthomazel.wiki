@@ -1,8 +1,3 @@
-kill branches that have no remotes
-```bash
-git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r git branch -D
-```
-
 how to grep git source code
 ```
 git grep <regexp> $(git rev-list --all)

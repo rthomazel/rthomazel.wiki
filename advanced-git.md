@@ -23,3 +23,9 @@ git fetch origin pull/151/head:pr-151
 ```md
 ![](name-of-giphy.gif)
 ```
+
+## kill branches with no remotes
+
+```bash
+git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r git branch -D
+```
