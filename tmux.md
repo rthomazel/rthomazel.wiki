@@ -1,0 +1,17 @@
+# tmux
+
+Renato Bohler's tmux config
+```
+set-option -g default-shell /bin/zsh
+set -g utf8
+set-window-option -g utf8 on
+set -g status off
+set -g default-terminal "screen-256color"
+set -g prefix C-a
+unbind C-b
+set -sg escape-time 1
+set-option -g base-index 1
+setw -g pane-base-index 1bind r source-file ~/.tmux.conf \; display "Reloaded!"
+bind | split-window -h
+bind - split-window -v
+```
