@@ -19,3 +19,9 @@ Walk me through a project you enjoyed start to finish. Explain design decisions 
 - https://www.michaelagreiler.com/respectful-constructive-code-review-feedback/
 - https://phauer.com/2018/code-review-guidelines/
 - https://mtlynch.io/code-review-love/
+
+## salary converter (year / month / hour)
+
+```js
+new Array(130).fill(0).map((x, i) => (i+4) * 5000).map(year => ({ year, hour: (year/1920.1755589082431).toFixed(0), month: (year/12).toFixed(0) }))
+```

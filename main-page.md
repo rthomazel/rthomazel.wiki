@@ -1,6 +1,3 @@
-convert salaries between year/hour/month
-new Array(130).fill(0).map((x, i) => (i+4) * 5000).map(year => ({ year, hour: (year/1920.1755589082431).toFixed(0), month: (year/12).toFixed(0) }))
-
 cool thoughts articles tweets ideas
 https://stopa.io
 
