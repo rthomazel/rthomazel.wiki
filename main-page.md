@@ -1,8 +1,3 @@
-how to grep git source code
-```
-git grep <regexp> $(git rev-list --all)
-```
-
 how to grep git commit msg
 ```
 <your fav git log alias> --grep="foo"

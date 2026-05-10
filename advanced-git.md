@@ -29,3 +29,9 @@ git fetch origin pull/151/head:pr-151
 ```bash
 git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r git branch -D
 ```
+
+## grep git source code
+
+```bash
+git grep <regexp> $(git rev-list --all)
+```
