@@ -1,9 +1,3 @@
-json to typescript type conversion
-https://transform.tools/json-to-typescript
-
-awesome phone regex
-https://regex101.com/r/MNWXbW/3
-
 convert salaries between year/hour/month
 new Array(130).fill(0).map((x, i) => (i+4) * 5000).map(year => ({ year, hour: (year/1920.1755589082431).toFixed(0), month: (year/12).toFixed(0) }))
 
@@ -17,9 +11,6 @@ kill branches that have no remotes
 ```bash
 git branch -vv | grep ': gone]'|  grep -v "\*" | awk '{ print $1; }' | xargs -r git branch -D
 ```
-
-twitter bot translation google translate npm library
-https://github.com/vitalets/google-translate-api
 
 how to grep git source code
 ```

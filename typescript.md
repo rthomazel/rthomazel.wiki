@@ -136,3 +136,9 @@ export const ONE_HOUR_IN_MILLISECONDS = 60 * ONE_MINUTE_IN_MILLISECONDS;
 export const ONE_DAY_IN_MILLISECONDS = 24 * ONE_HOUR_IN_MILLISECONDS;
 export const SEVEN_DAYS_IN_MILLISECONDS = 7 * ONE_DAY_IN_MILLISECONDS;
 ```
+
+## links
+
+- json to typescript type conversion: https://transform.tools/json-to-typescript
+- awesome phone regex: https://regex101.com/r/MNWXbW/3
+- twitter bot / google translate npm: https://github.com/vitalets/google-translate-api
