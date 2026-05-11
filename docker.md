@@ -1,6 +1,6 @@
 ```bash
 # cp from container
-# 5810d91ee2e5 is container id from docker ps 
+# 5810d91ee2e5 is container id from docker ps
 docker cp 5810d91ee2e5:/out.txt $PWD/out.txt
 
 # open shell
@@ -39,8 +39,8 @@ wget -qO- http://...
 
 ## networking
 
-Loopback is a virtual network interface (lo) that points back to the same machine — 127.0.0.1. 
-Traffic sent to it never leaves the host/container. 
+Loopback is a virtual network interface (lo) that points back to the same machine — 127.0.0.1.
+Traffic sent to it never leaves the host/container.
 It's used for processes to communicate with each other on the same machine without exposing anything to the network.
 localhost always resolves to the loopback interface (127.0.0.1 for IPv4, ::1 for IPv6 depending on the system). Either way, loopback — unreachable from outside the pod.
 
@@ -82,9 +82,9 @@ docker network connect <network-name> <container-to-add>
 
 #### rootless
 
-Rootless Docker runs as your user, not root. 
+Rootless Docker runs as your user, not root.
 It uses slirp4netns for networking instead of a kernel bridge, which changes how containers reach the host.
-The key flag was --disable-host-loopback — this prevents containers from reaching 127.0.0.1 on the host via the slirp gateway (10.0.2.2). 
+The key flag was --disable-host-loopback — this prevents containers from reaching 127.0.0.1 on the host via the slirp gateway (10.0.2.2).
 It's on by default.
 Set environment `DOCKERD_ROOTLESS_ROOTLESSKIT_DISABLE_HOST_LOOPBACK=false` to override.
 
@@ -115,7 +115,7 @@ describe table
 `\d table`
 
 connect to db
-`\c` 
+`\c`
 
 quit
 `\q`
@@ -164,58 +164,47 @@ armageddon() {
 # librechat rootless docker MCP setup challenges
 
 ## `pgsql-mcp-server` is stdio-only
- 
+
 **Problem:** `pgsql-mcp-server` has no built-in HTTP or SSE transport — it only speaks MCP over stdio. LibreChat needs a URL to connect to.
- 
+
 **Fix:** Wrapped it with `mcp-proxy`, which bridges any stdio MCP server to SSE. A minimal `python:3.12-slim` sidecar image installs both packages and runs:
- 
+
 ```
 mcp-proxy --host 0.0.0.0 --port 8080 --named-server-config /tmp/servers.json
 ```
- 
+
 LibreChat connects to `http://mcppostgreslocal:8080/servers/<name>/sse`.
 
 mcpo vs mcp-proxy: The original jail-mcp config used command: docker compose run — a stdio server, not HTTP at all. LibreChat was spawning it directly as a subprocess, so no HTTP protocol mismatch existed. The HTTP wrapper question only came up when we moved to a persistent sidecar.
 
 ## Container network isolation (`ai-local` vs default bridge)
- 
+
 **Problem:** Added `networks: - ai-local` to `mcppostgreslocal` to try to fix host connectivity. This silently isolated it from the `api` container, which is on the default bridge with no explicit network declaration. LibreChat (`api`) couldn't resolve `mcppostgreslocal` by hostname at all — zero requests hit the container, and the error manifested as repeated SSE disconnects.
- 
+
 **Symptom that revealed it:** `mcp-proxy` logs showed a clean startup and no incoming requests whatsoever, while `api` logs showed SSE connecting and immediately dropping.
- 
+
 **Fix:** Reverted `mcppostgreslocal` to no explicit `networks:` declaration, putting it back on the default bridge alongside `api`. All sidecar services that need to communicate with `api` must be on the same network.
 
 ## Rootless Docker — `host.docker.internal` resolves but traffic is blocked
- 
+
 **Problem:** In rootless Docker, container networking is handled by `slirp4netns` (a userspace network stack), not the kernel bridge. This has two consequences:
- 
+
 1. `host.docker.internal` resolves to `172.17.0.1` via `extra_hosts: host-gateway`, but traffic to that IP goes through slirp4netns and **bypasses iptables/ufw entirely**
 2. Adding UFW rules to allow `172.0.0.0/8` had zero effect — the packets never reached the kernel firewall
 The result: `pgsql-mcp-server` resolved the hostname, opened a TCP connection attempt, and got `[Errno 111] Connection refused` because Postgres wasn't listening on that interface — and even after it was, the traffic was being silently dropped at the slirp4netns layer.
- 
+
 **Fix:** Use `10.0.2.2` instead of `host.docker.internal`. In rootless Docker with slirp4netns, `10.0.2.2` is the host's loopback address as seen from inside a container — traffic to this address routes correctly through the userspace stack to the host.
- 
+
 Also required:
 - `listen_addresses = '*'` in `postgresql.conf` (was `localhost` only)
 - A `pg_hba.conf` entry allowing connections from `10.0.2.2`:
   ```
   host    all    postgres    10.0.2.2/32    trust
   ```
- 
+
 **DSN format used:**
 ```
 postgresql://postgres@10.0.2.2:5432/hub
-```
-
----
-
-# MCP server debugger
-
-You can use the official MCP Inspector tool to visually inspect the tools provided by this server, view their parameters and descriptions, and perform test calls directly.
-
-```bash
-# npx @modelcontextprotocol/inspector mcp-server-command...
-npx @modelcontextprotocol/inspector uvx pgsql-mcp-server --dsn "postgresql://postgres:@localhost:5432/hub"
 ```
 
 ---
