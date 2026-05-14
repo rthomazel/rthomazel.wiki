@@ -54,3 +54,15 @@ cd /etc
 echo "Defaults timestamp_timeout=45" > sudoers.d/timestamp
 echo "Defaults editor=/usr/bin/nano" > sudoers.d/editor
 ```
+
+# `kill -0` explained
+
+`kill -0 $PID` sends **signal 0** — which doesn't actually signal anything. The kernel just checks whether the process exists and whether you have permission to send it signals. It returns exit code `0` if the process is alive, non-zero if it's dead or gone. So:
+
+```sh
+while kill -0 "$INFISICAL_PID" 2>/dev/null && kill -0 "$VALKEY_PID" 2>/dev/null; do
+  sleep 1
+done
+```
+
+...means: "loop as long as both PIDs are alive. The moment either one dies, the condition fails and we fall through to cleanup." It's a POSIX-safe liveness probe with no side effects.
