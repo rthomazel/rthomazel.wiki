@@ -61,3 +61,10 @@ kubeconform --strict --schema-location=https://raw.githubusercontent.com/yannh/k
 ```bash
 kubectl config current-context
 ```
+
+## restart app
+
+```bash
+kubectl rollout restart deployment <deployment-name>
+```
+zero downtime if rolling
