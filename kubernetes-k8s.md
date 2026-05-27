@@ -55,3 +55,9 @@ syntax checking and schema
 ```bash
 kubeconform --strict --schema-location=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master --schema-location=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json <folder with k8s ymls>
 ```
+
+## current context
+
+```bash
+kubectl config current-context
+```

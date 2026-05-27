@@ -15,7 +15,7 @@ option timeout:1
 
 if `ip link` shows interfaces are up, but still ping fails, try `dhcpcd <interface>`
 
-### resolv.conf confliict
+### resolv.conf conflict
 
 NetworkManager wants to start dhcpcd as a child process as part of the connection process. If dhcpcd is running as a systemd service it will conflict, the child loses and the connection fails.
 
@@ -24,8 +24,6 @@ Disabling NetworkManager dns config solves the conflict, no more child and dhcpc
 Disabling dhcpcd service allows connection, but NetworkManager writes a bugged, garbage DNS server to resov.conf that causes several issues. Additionally, dhcpcd is required for CLI environment connection.
 
 Set NetworkManager to use resolvconf: `rc-manager=resolvconf`, and set `dhcp=dhclient` to fix dhcpcd conflict. Enable dhcpcd to allow cli environments to connect normally to networks.
-
-"NM-Klee" is probably speech-to-text for **nmcli** 😄. Here's the full detailed breakdown:
 
 ---
 
