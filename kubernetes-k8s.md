@@ -68,3 +68,17 @@ kubectl config current-context
 kubectl rollout restart deployment <deployment-name>
 ```
 zero downtime if rolling
+
+## deploy shorthand
+
+The deploy/feature-flag shorthand is a kubectl feature that lets you target a resource type directly instead of a pod name.
+kubectl resolves it for you — it looks up the Deployment, finds a running pod that belongs to it, and execs into that pod.
+Same works for other resource types:
+
+```bash
+kubectl exec -it deploy/feature-flag -- ...
+kubectl exec -it statefulset/my-db -- ...
+kubectl exec -it daemonset/my-agent -- ...
+```
+
+It's particularly useful for Deployments because pod names are unstable. With a single-replica Deployment like feature-flag (and Recreate strategy), there's always exactly one pod, so the resolution is unambiguous. With multiple replicas it picks one arbitrarily, which is fine for most debugging purposes.
