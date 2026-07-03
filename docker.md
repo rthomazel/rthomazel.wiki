@@ -35,6 +35,9 @@ ca-certificates
 
 # on alpine, no curl
 wget -qO- http://...
+
+# debug a build, RUN find . -name whatyouarelookingfor
+docker build ... --progress=plain
 ```
 
 ## networking
