@@ -114,3 +114,40 @@ declare
 	end loop;
 end $$;
 ```
+
+# grant RO access to your user
+```
+GRANT USAGE ON SCHEMA public TO "you@email.com";
+
+GRANT SELECT
+ON ALL TABLES IN SCHEMA public
+TO "you@email.com";
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT ON TABLES
+TO "you@email.com";
+```
+
+# grant RW access but not admin (no truncate etc) to your user
+```
+GRANT USAGE, CREATE ON SCHEMA public TO "you@email.com";
+
+-- Read/write access to existing tables
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON ALL TABLES IN SCHEMA public
+TO "you@email.com";
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLES TO "you@email.com";
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT USAGE, SELECT
+ON SEQUENCES TO "you@email.com";
+
+-- Sequence access (SERIAL / auto-increment columns)
+GRANT USAGE, SELECT
+ON ALL SEQUENCES IN SCHEMA public
+TO "you@email.com";
+
+```
